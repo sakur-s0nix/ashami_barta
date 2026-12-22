@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অ্যাডমিন</title>
+<form id="login">
+  <input id="email" type="email" placeholder="ইমেইল" required>
+  <input id="pass" type="password" placeholder="পাসওয়ার্ড" required>
+  <button>লগইন</button>
+</form>
+<p id="alerts"></p>
+<button id="clear">বোর্ড খালি করুন</button>
+<div id="list"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fail = err => alert('হয়নি: ' + err.code);
+let started = false;
+
+$('login').onsubmit = e => {
+  e.preventDefault();
+  firebase.auth().signInWithEmailAndPassword($('email').value, $('pass').value).catch(fail);
+};
+
+function button(text, action) {
+  const b = document.createElement('button');
+  b.textContent = text;
+  b.onclick = () => action().catch(fail);
+  return b;
+}
+
+firebase.auth().onAuthStateChanged(user => {
+  if (!user || started) return;
+  started = true;
+  $('login').hidden = true;
+
+  db.collection('requests').onSnapshot(s => {
+    $('alerts').textContent = s.size ? 'সরানোর অনুরোধ: ' + s.size : '';
+  }, fail);
+
+  db.collection('pending').orderBy('createdAt').onSnapshot(s => {
+    $('list').replaceChildren(...s.docs.map(d => {
+      const x = d.data();
+      const box = document.createElement('div');
+      const photo = new Image(150);
+      photo.src = x.photo;
+      const info = document.createElement('p');
+      info.textContent = x.name + ' | ' + x.crime + ' | ' + x.method + ' | শেষ ৪: ' + x.last4;
+      box.append(photo, info,
+        button('অনুমোদন', () => {
+          const batch = db.batch();
+          batch.set(db.doc('board/current'), {
+            photo: x.photo, name: x.name, crime: x.crime,
+            approvedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          batch.delete(d.ref);
+          return batch.commit();
+        }),
+        button('বাতিল', () => d.ref.delete()));
+      return box;
+    }));
+  }, fail);
+});
+
+$('clear').onclick = async () => {
+  if (!confirm('বোর্ড খালি করবেন?')) return;
+  try {
+    await db.doc('board/current').delete();
+    const s = await db.collection('requests').get();
+    await Promise.all(s.docs.map(d => d.ref.delete()));
+  } catch (err) { fail(err); }
+};
+</script>

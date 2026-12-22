@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+[hidden], img[src=""] { display: none !important; }
+body { margin: 0; background: #34465c; color: #1b1b1b; font-family: 'Noto Serif Bengali', serif; text-align: center; }
+.bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+main { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 30px; padding: 90px 12px 30px; }
+.board { position: relative; width: min(760px, 100%); background: transparent; border: none; padding: 40px 24px 60px; }
+.lights { position: absolute; bottom: calc(100% - 30px); left: 10%; width: 80%; }
+.mascot { position: absolute; top: -75px; right: 10px; width: 100px; z-index: 2; }
+.paper { position: relative; isolation: isolate; background: #e9e2cf; padding: 30px; }
+.paper-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.paper:has(.paper-bg:not([src=""])) { background: none; }
+.tape { position: absolute; left: -4%; bottom: 0; width: 108%; }
+.stand { position: absolute; top: 100%; left: 15%; width: 70%; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); margin: 0; }
+.line { border-block: 4px double #1b1b1b; }
+h2 { font-size: clamp(2.5rem, 9vw, 4.5rem); color: #9e1b14; margin: 0; }
+#empty { font-size: 1.5rem; padding: 60px 0; }
+#wanted { display: flex; flex-wrap: wrap; gap: 20px; text-align: left; }
+#wanted > div { flex: 1; min-width: 200px; overflow-wrap: anywhere; }
+figure { position: relative; width: 230px; margin: 0; background: #fff; padding: 8px; }
+#photo { width: 100%; display: block; }
+.stamp { position: absolute; top: 5px; right: -30px; width: 130px; }
+figcaption { background: #222; color: #fff; text-align: center; font-size: 1.4rem; }
+#crime { font-size: 1.4rem; }
+aside { width: 260px; color: #fff; }
+.time { background: #1565b0; padding: 12px; border: 3px solid #0d3f70; }
+#timer { font-size: 2rem; color: #ffd23f; }
+button { font: 900 1rem 'Noto Serif Bengali', serif; margin: 4px; padding: 10px 18px; border: 2px solid #1b1b1b; background: #f3c230; cursor: pointer; }
+aside button { width: 100%; background: #c8261b; color: #fff; font-size: 1.3rem; }
+dialog { width: min(440px, 94vw); background: #e9e2cf; text-align: left; }
+label { display: block; margin-bottom: 8px; }
+input:not([type=checkbox]), textarea, select { width: 100%; font: inherit; }
+canvas { display: block; width: 200px; margin: 8px auto; background: #bbb; }

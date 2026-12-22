@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আসামী বার্তা</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ১. background: পুরো পেজের পেছনের ছবি (1920x1080, jpg) -->
+<img class="bg" src="bg.png" alt="">
+
+<main>
+  <div class="board">
+    <!-- ২. board-lights: বোর্ডের উপরের লাইট (1200x200, স্বচ্ছ png) -->
+    <img class="lights" src="Lights.png" alt="">
+    <!-- ৩. mascot: তোমার নিজের কার্টুন চরিত্র (300x360, স্বচ্ছ png) -->
+    <img class="mascot" src="Mascot.png" alt="">
+
+    <article class="paper">
+      <!-- ৪. old-paper: ছেঁড়া পুরোনো কাগজ (1200x800, স্বচ্ছ png) -->
+      <img class="paper-bg" src="Vintage Torn Parchment Paper.png" alt="">
+      <h1>দৈনিক আসামী বার্তা</h1>
+      <p class="line" id="date"></p>
+      <h2>ধরিয়ে দিন!</h2>
+      <p id="empty">আজ কোনো আসামী ধরা পড়েনি। বোর্ড খালি!</p>
+      <section id="wanted" hidden>
+        <figure>
+          <!-- এখানে কিছু বসাবে না, আসামীর ছবি নিজে আসবে -->
+          <img id="photo" src="" alt="আসামীর ছবি">
+          <figcaption id="name"></figcaption>
+          <!-- ৫. stamp: "পলাতক" সিল (300x140, স্বচ্ছ png) -->
+          <img class="stamp" src="" alt="">
+        </figure>
+        <div>
+          <h3>অভিযোগ</h3>
+          <p id="crime"></p>
+        </div>
+      </section>
+    </article>
+
+    <!-- ৬. police-tape: হলুদ টেপ (1400x100, স্বচ্ছ png) -->
+    <img class="tape" src="" alt="">
+    <!-- ৭. board-stand: বোর্ডের নিচের লোহার খুঁটি (900x400, স্বচ্ছ png) -->
+    <img class="stand" src="" alt="">
+  </div>
+
+  <aside>
+    <p class="time">এখানে ঝুলে আছে<br><b id="timer">00:00:00</b></p>
+    <button id="open">আসামী ঝোলান ৳১০</button>
+    <p style="color: black;">ছবি নিয়ে আপত্তি থাকলে 01560041777 নম্বরে জানান</p>
+  </aside>
+</main>
+
+<dialog id="dialog">
+  <form id="form">
+    <h3>নতুন আসামী</h3>
+    <label>ছবি <input type="file" id="file" accept="image/*" required></label>
+    <canvas id="canvas" width="400" height="460"></canvas>
+    <label>জুম <input type="range" id="zoom" min="1" max="3" step="0.05" value="1"></label>
+    <label>আসামীর নাম <input id="inName" maxlength="24" required></label>
+    <label>দোষ <textarea id="inCrime" maxlength="140" required></textarea></label>
+    <label><input type="checkbox" required> বন্ধু ছবি দিতে রাজি</label>
+    <p>bKash বা Nagad থেকে <b>01560041777</b> নম্বরে ৳১০ Send Money করুন।</p>
+    <label>মাধ্যম <select id="method"><option>bKash</option><option>Nagad</option></select></label>
+    <label>যে নম্বর থেকে পাঠালেন তার শেষ ৪ ডিজিট <input id="last4" pattern="[0-9]{4}" maxlength="4" required></label>
+    <button>অনুমোদনের জন্য পাঠান</button>
+    <button type="button" id="close">বাতিল</button>
+  </form>
+</dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
